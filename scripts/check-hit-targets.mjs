@@ -42,9 +42,14 @@ const TRIES = 8
  * to sit clear of a couple of those and still be nowhere near the 0 that losing
  * the hit target altogether produces.
  */
-const NEEDED = 6
+import fs from 'fs'
 
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' })
+const CHROMIUM =
+  process.env.PW_CHROMIUM ||
+  process.env.CHROMIUM ||
+  (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : '/usr/bin/google-chrome')
+
+const browser = await chromium.launch({ executablePath: CHROMIUM })
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
 await page.goto(`http://localhost:${PORT}/?world=${WORLD}`, { waitUntil: 'load' })
 await page.waitForTimeout(8000)

@@ -43,9 +43,13 @@
  *   node scripts/check-picker-map.mjs
  */
 import { chromium, devices } from 'playwright'
+import fs from 'fs'
 
 const PORT = process.env.PORT ?? 5210
-const EXEC = process.env.CHROMIUM ?? '/opt/pw-browsers/chromium'
+const EXEC =
+  process.env.PW_CHROMIUM ||
+  process.env.CHROMIUM ||
+  (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : '/usr/bin/google-chrome')
 
 const b = await chromium.launch({ executablePath: EXEC })
 // 1280x800, not something roomier. The popup's height is the binding

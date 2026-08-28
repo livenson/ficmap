@@ -27,6 +27,7 @@ const WORLDS = [
   { id: 'aotearoa', title: 'Te Ika-a-Māui' },
   { id: 'natural-life', title: 'For the Term of His Natural Life' },
   { id: 'ottokar', title: 'King Ottokar’s Fortune and End' },
+  { id: 'naruto', title: 'Naruto' },
 ]
 
 function trackErrors(page: Page): string[] {

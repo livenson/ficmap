@@ -80,9 +80,14 @@ const INSTRUMENT = () => {
     S.texCalls++
     return t2.apply(this, a)
   }
-}
+import fs from 'fs'
 
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' })
+const CHROMIUM =
+  process.env.PW_CHROMIUM ||
+  process.env.CHROMIUM ||
+  (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : '/usr/bin/google-chrome')
+
+const browser = await chromium.launch({ executablePath: CHROMIUM })
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
 await page.addInitScript(INSTRUMENT)
 await page.goto(`http://localhost:${PORT}/?world=${WORLD}`, { waitUntil: 'load' })

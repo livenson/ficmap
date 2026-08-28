@@ -35,6 +35,7 @@ import { klondike } from './klondike'
 import { noli } from './noli'
 import { xiyou } from './xiyou'
 import { kieu } from './kieu'
+import { naruto } from './naruto'
 
 /**
  * The atlas registry. To add a world:
@@ -79,6 +80,7 @@ export const stories: Story[] = [
   noli,
   xiyou,
   kieu,
+  naruto,
 ]
 
 export function getStory(id: string | null | undefined): Story {

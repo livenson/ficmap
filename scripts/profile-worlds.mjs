@@ -102,8 +102,15 @@ const INSTRUMENT = () => {
   requestAnimationFrame(tick)
 }
 
+import fs from 'fs'
+
+const CHROMIUM =
+  process.env.PW_CHROMIUM ||
+  process.env.CHROMIUM ||
+  (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : '/usr/bin/google-chrome')
+
 const browser = await chromium.launch({
-  executablePath: '/opt/pw-browsers/chromium',
+  executablePath: CHROMIUM,
   args: ['--js-flags=--expose-gc'],
 })
 const rows = []

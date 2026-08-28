@@ -119,6 +119,9 @@ terrain:
 - **For the Term of His Natural Life** — Marcus Clarke's convict novel over a
   real Van Diemen's Land: Hobart, Macquarie Harbour behind Hell's Gates, and
   the peninsula sealed by a line of chained dogs at Eaglehawk Neck.
+- **Naruto** — the Five Great Shinobi Countries (Fire, Wind, Earth, Lightning,
+  Water) with localized rain over Amegakure, and the **Mount Myōboku** toad sage
+  realm and **Kamui Dimension** accessible via the level switcher.
 
 The picker groups them into sections (national epics, classic adventure, modern
 fantasy, original) with a filter box, since a flat list stopped being readable
